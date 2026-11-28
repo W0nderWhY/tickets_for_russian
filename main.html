@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" lang="ru" content="Билеты с ответами для подготовки к зачету по русскому языку">
+  <title>Билеты по русскому языку</title>
+  <style>
+    /* ==========================================
+       НАСТРОЙКИ ДИЗАЙНА (меняйте под себя здесь)
+       ========================================== */
+    :root {
+      --bg-page: #f4f6f9;        /* Цвет фона страницы */
+      --bg-card: #ffffff;        /* Цвет фона карточек */
+      --text-main: #1f2937;      /* Основной цвет текста */
+      --text-muted: #6b7280;     /* Второстепенный текст */
+      --accent: #2563eb;         /* Акцентный цвет (синий) */
+      --border: #e5e7eb;         /* Цвет рамок */
+      --radius: 12px;            /* Скругление углов */
+      --container-width: 820px;  /* Максимальная ширина конспекта */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: var(--container-width);
+      margin: 0 auto;
+    }
+
+    /* Шапка и поиск */
+    header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="search"] {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 16px;
+      outline: none;
+    }
+
+    input[type="search"]:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: 0.15s;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Карточка билета */
+    .ticket {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .ticket-header {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    /* Раскрывающийся вопрос */
+    details {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+
+    details:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    summary {
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+    }
+
+    details[open] summary::after {
+      content: "−";
+      color: var(--accent);
+    }
+
+    .answer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      color: #374151;
+    }
+
+    .answer p {
+      margin-bottom: 10px;
+    }
+
+    .answer ul {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+    
+    .answer ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* Выделение важных терминов */
+    .term {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .u-single { text-decoration: underline solid 1.5px; text-underline-offset: 4px; }
+    .u-double { text-decoration: underline double 1.5px; text-underline-offset: 4px; }
+    .u-wavy   { text-decoration: underline wavy 1.5px; text-underline-offset: 4px; }
+    .u-dashed { text-decoration: underline dashed 1.5px; text-underline-offset: 4px; }
+
+  </style>
+</head>
+<body>
+# 5 / 28
+<div class="container">
+  <header>
+    <h1>Билеты по русскому языку, 7 класс</h1>
+    <p class="subtitle">14 билетов • Нажмите на вопрос, чтобы открыть ответ</p>
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Поиск по вопросам и ответам...">
+      <button onclick="toggleAll(true)">Развернуть всё</button>
+      <button onclick="toggleAll(false)">Свернуть всё</button>
+    </div>
+  </header>
+
+  <main id="ticketsList">
+
+    <!-- БИЛЕТ 1 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 1</div>
+      <details>
+        <summary>1. Самостоятельные части речи</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Слитное и раздельное написание НЕ с существительными, прилагательными и наречиями</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 2 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 2</div>
+      <details>
+        <summary>1. Служебные части речи</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Н и НН в прилагательных и наречиях</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 3 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 3</div>
+      <details>
+        <summary>1. Причастие</summary>
+        <div class="answer">
+          <p>ㅤ Ученые спорят, к какой части речи относятся причастия, но в нашем учебнике они отнесены к особой группе слов. Причастие обозначает проявляющийся во времени признак предмета по действию и отвечает на вопрос какой? (какая?, какие?)</p>
+          <p>ㅤ Причастия бывают совершенного и несовершенного вида, настоящего и прошедшего времени, возвратные и невозвратные. Изменяются по числам, падежам, родам (ТОЛЬКО в единственном числе).</p>
+          <p>ㅤ В предложении причастия обычно бывают определениями, реже - сказуемыми</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Слитное и раздельное написание НЕ с глаголами и деепричастиями</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 4 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 4</div>
+      <details>
+        <summary>1. Деепричастие</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Гласные в суффиксах действительных и страдательных причастий настоящего времени</summary>
+        <div class="answer">
+            <ol>
+              <li>Действительные причастия настоящего времени:
+                <ul>
+                  <li>I спряжение &ndash; -ущ-, (-ющ-)</li>
+                  <li>II спряжение &ndash; -ащ-, (-ящ-)</li>
+                </ul>
+              </li>
+              <li>Страдательные причастия настоящего времени:
+                <ul>
+                  <li>I спряжение &ndash; -ом-, (-ем-)</li>
+                  <li>II спряжение &ndash; -им-</li>
+                </ul>
+              </li>
+            </ol>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 5 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 5</div>
+      <details>
+        <summary>1. Предлог как часть речи. Правописание производных предлогов. Различение существительных с предлогом и производных предлогов</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Правописание глагольных суффиксов в причастиях прошедшего времени и в глаголах прошедшего времени</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 6 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 6</div>
+      <details>
+        <summary>1. Наречие как часть речи. Различение омонимичных частей речи (степени сравнения наречий и прилагательных, наречий и существительных с предлогом)</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Правописание НЕ и НИ в местоимениях и наречиях. Различение частиц НЕ и НИ</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 7 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 7</div>
+      <details>
+        <summary>1. Союз как часть речи. Союзы сочинительные и подчинительные. Различение союзов и омонимичных частей речи (союзов и местоимений с частицами)</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Правописание НЕ с причастиями и отглагольными прилагательными</summary>
+        <div class="answer">
+            <ul>
+              <li>С причастиями:
+                <ul>
+                  <li>Слитно:</li>
+                  <ul>
+                    <ol>
+                      <li>Если нет зависимых слов</li>
+                      <li>Нет противопоставления, или оно не подразумевается</li>
+                      <li>Если прчастие не употребляется без НЕ</li>
+                    </ol>
+                  </ul>
+                </ul>
+                <ul>
+                  <li>Раздельно:</li>
+                  <ul>
+                    <ol>
+                      <li>Если есть зависимое слово</li>
+                      <li>Есть противопоставление, или оно подразумевается</li>
+                      <li>С краткими причастиями</li>
+                    </ol>
+                  </ul>
+                </ul>
+              </li>
+              <li>С отглагольными прилагательными:
+                <ul>
+                  <li>Слитно:</li>
+                  <ul>
+                    <ol>
+                      <li>Можно заменить прилагательным без НЕ</li>
+                      <li>Если прилагательное не употребляется без НЕ</li>
+                    </ol>
+                  </ul>
+                </ul>
+                <ul>
+                  <li>Раздельно:</li>
+                  <ul>
+                    <ol>
+                      <li>Есть слова далеко не, ничуть не, отнюдь не</li>
+                      <li>Есть противопоставление</li>
+                    </ol>
+                  </ul>
+                </ul>
+              </li>
+            </ul>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 8 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 8</div>
+      <details>
+        <summary>1. Междометие как часть речи. Дефис в междометиях. Знаки препинания при междометиях</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Н и НН в причастиях и отглагольных прилагательных</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 9 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 9</div>
+      <details>
+        <summary>1. Категория состояния</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Ь после шипящих в существительных, глаголах, прилагательных и наречиях</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 10 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 10</div>
+      <details>
+        <summary>1. Причастный оборот. Знаки препинания при причастном обороте</summary>
+        <div class="answer">
+          <p>ㅤ Причастие вместе с зависимыми словами называется причастным оборотом.</p>
+          <p>ㅤ В предложении причастный оборот является одним членом предложения &ndash; определением. Слово, от которого зависит причастие, называется определяемым словом.</p>
+          <p>ㅤ Если причастный оборот стоит после определяемого слова, то он выделяется запятыми.</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. О–Ё после шипящих в корне слова. И–Ы после Ц в корне слова</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 11 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 11</div>
+      <details>
+        <summary>1. Деепричастный оборот. Знаки препинания при деепричастном обороте</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Правописание корней с чередованием</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 12 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 12</div>
+      <details>
+        <summary>1. Причастный оборот. Знаки препинания при причастном обороте</summary>
+        <div class="answer">
+          <p>ㅤ Причастие вместе с зависимыми словами называется причастным оборотом.</p>
+          <p>ㅤ В предложении причастный оборот является одним членом предложения &ndash; определением. Слово, от которого зависит причастие, называется определяемым словом.</p>
+          <p>ㅤ Если причастный оборот стоит после определяемого слова, то он выделяется запятыми.</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Дефисное написание наречий и прилагательных</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 13 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 13</div>
+      <details>
+        <summary>1. Деепричастный оборот. Знаки препинания при деепричастном обороте</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. О-Е-Ё после шипящих в окончаниях и суффиксах существительных, прилагательных, глаголов и наречий.</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- БИЛЕТ 14 -->
+    <article class="ticket">
+      <div class="ticket-header">Билет 14</div>
+      <details>
+        <summary>1. Частица как часть речи. Разряды частиц.</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Спряжение глагола. Правописание безударных личных окончаний глаголов.</summary>
+        <div class="answer">
+          <p>Сюда впишите ваш конспект...</p>
+        </div>
+      </details>
+    </article>
+  </main>
+</div>
+
+<script>
+  // Живой поиск по билетам
+  document.getElementById('searchInput').addEventListener('input', function(e) {
+    const query = e.target.value.toLowerCase().trim();
+    const tickets = document.querySelectorAll('.ticket');
+
+    tickets.forEach(ticket => {
+      const text = ticket.textContent.toLowerCase();
+      const isMatch = text.includes(query);
+      ticket.style.display = isMatch ? 'block' : 'none';
+
+      // Автоматически раскрываем ответы, если пользователь что-то ищет
+      if (query.length > 1 && isMatch) {
+        ticket.querySelectorAll('details').forEach(d => d.open = true);
+      }
+    });
+  });
+
+  // Кнопки «Развернуть всё» / «Свернуть всё»
+  function toggleAll(openState) {
+    document.querySelectorAll('details').forEach(d => d.open = openState);
+  }
+</script>
+
+</body>
+</html>
